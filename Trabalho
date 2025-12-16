@@ -1,0 +1,44 @@
+m=["jigsaw falling into place", "welcome to the jungle", "Crying lightning", "ZITTI E BUONI", "A certain romance", "Fluorescent adolescent"]
+while True:
+    print("Olá, você está navegando pela playlist de músicas!")
+    print("Você pode, dentro desta navegação: ")
+    print("1 - Cadastrar novas músicas")
+    print("2 - Remover as músicas já cadastradas") 
+    print("3 - Listar todas as músicas cadastradas")
+    print("4 - Pesquisar por uma música específica")
+    print("5 - Sair da navegação")
+    e=input("digite o número da opção desejada: ")
+    if e=="1":
+        m1=input("digite o nome da música que deseja cadastrar: ")
+        if m1 in m:
+            print("Música já cadastrada")
+        else:
+            m.append(m1)
+            print("Música cadastrada com sucesso!")
+            print(f"A música cadastrada na playlist: {m[len(m)-1]}")
+    if e=="2":
+        for musica in m:
+            print(musica)
+        m2=input("digite o nome da música que deseja remover: ")
+        if m2 in m:
+            m.remove(m2)
+            print("Mùsica removida")
+        else:
+            print("Mas aí não tem como tirar tirar música que não tem na playlist né campeão")
+    if e=="3":
+        print("As músicas cadastradas são: ")
+        for musica in m:
+            print(musica)
+    if e=="4":
+        m3=input("digite o nome da música que deseja pesquisar ou sua posição na playlist: ")
+        if m3 in m and isinstance(m3, str):
+            a1=m.index(m3)
+            print(f"A música está cadastrada na playlist e se encontra na posição:{a1+1}")
+        elif m3.isdigit() and 1<=int(m3)<=len(m):
+            a2=int(m3)-1
+            print(f"A música cadastrada na posição {m3} é: {m[a2]}")
+        else:
+            print("Música nâo encontrada ou posição inválida")
+    if e=="5":
+        print("Saindo da navegação...")
+        break
